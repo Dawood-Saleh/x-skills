@@ -2,7 +2,7 @@
 
 [العربية](README.md)
 
-x-fxembed is an AI agent skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
+x-skills is an AI agent skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
 
 It is written in the open `SKILL.md` format ([Agent Skills](https://agentskills.io)), so it works with any tool that supports that format, including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Goose. You can also run its script directly with Python, no agent needed.
 
@@ -24,21 +24,21 @@ It is written in the open `SKILL.md` format ([Agent Skills](https://agentskills.
 With the [skills](https://github.com/vercel-labs/skills) CLI, which detects the agents you have installed and puts the skill in the right folder for each (needs Node.js):
 
 ```bash
-npx skills add EngDawood/x-skills          # in your project
-npx skills add EngDawood/x-skills -g       # for all projects
-npx skills add EngDawood/x-skills -a codex # for one agent
+npx skills add Dawood-Saleh/x-skills          # in your project
+npx skills add Dawood-Saleh/x-skills -g       # for all projects
+npx skills add Dawood-Saleh/x-skills -a codex # for one agent
 ```
 
 ### Claude Code plugin
 
 ```
-/plugin marketplace add EngDawood/x-skills
-/plugin install dawood-skills@dawood-skills
+/plugin marketplace add Dawood-Saleh/x-skills
+/plugin install x-skills@x-skills
 ```
 
 ### Manually
 
-Copy `skills/x-fxembed` into your tool's skills folder:
+Copy `skills/x-skills` into your tool's skills folder:
 
 | Tool | Project | Global |
 |---|---|---|
@@ -53,7 +53,7 @@ Copy `skills/x-fxembed` into your tool's skills folder:
 
 ### No agent
 
-`skills/x-fxembed/scripts/fx.py` runs on its own with Python 3 and the standard library only (commands below).
+`skills/x-skills/scripts/fx.py` runs on its own with Python 3 and the standard library only (commands below).
 
 ## Usage
 
@@ -67,7 +67,7 @@ Once installed, send your agent an x.com or twitter.com link and ask, for exampl
 Or run the bundled script directly:
 
 ```bash
-S=skills/x-fxembed/scripts/fx.py
+S=skills/x-skills/scripts/fx.py
 python3 -I $S status https://x.com/jack/status/20     # one post
 python3 -I $S thread 20                               # post plus its thread
 python3 -I $S conversation 20 --ranking recency       # thread plus replies
@@ -95,7 +95,7 @@ Change only the domain:
 
 Example: `https://x.com/u/status/1` becomes `https://d.fixupx.com/u/status/1/photo/2`.
 
-The full table is in [SKILL.md](skills/x-fxembed/SKILL.md).
+The full table is in [SKILL.md](skills/x-skills/SKILL.md).
 
 ## RSS feeds
 
@@ -116,7 +116,7 @@ https://fxtwitter.com/{handle}/media.xml       # media only
 
 ```
 .claude-plugin/          plugin and marketplace manifests
-skills/x-fxembed/
+skills/x-skills/
   SKILL.md               skill instructions
   references/api.md      API endpoints and fields
   scripts/fx.py          read-only command-line helper

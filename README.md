@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-مهارة وكيل ذكاء اصطناعي (Agent Skill) اسمها x-fxembed، تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
+مهارة وكيل ذكاء اصطناعي (Agent Skill) اسمها x-skills، تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
 
 المهارة مكتوبة بصيغة `SKILL.md` المفتوحة ([Agent Skills](https://agentskills.io))، فتعمل مع أي أداة تدعم هذه الصيغة، ومنها Claude Code وCodex وCursor وGemini CLI وGitHub Copilot وOpenCode وWindsurf وGoose. ويمكنك أيضًا تشغيل سكربتها مباشرة بـ Python دون أي وكيل.
 
@@ -24,21 +24,21 @@
 بأداة [skills](https://github.com/vercel-labs/skills) التي تكتشف الوكلاء المثبّتين عندك وتضع المهارة في المكان الصحيح لكل واحد (تحتاج Node.js):
 
 ```bash
-npx skills add EngDawood/x-skills          # داخل مشروعك
-npx skills add EngDawood/x-skills -g       # لكل المشاريع
-npx skills add EngDawood/x-skills -a codex # لوكيل محدد
+npx skills add Dawood-Saleh/x-skills          # داخل مشروعك
+npx skills add Dawood-Saleh/x-skills -g       # لكل المشاريع
+npx skills add Dawood-Saleh/x-skills -a codex # لوكيل محدد
 ```
 
 ### إضافة Claude Code
 
 ```
-/plugin marketplace add EngDawood/x-skills
-/plugin install dawood-skills@dawood-skills
+/plugin marketplace add Dawood-Saleh/x-skills
+/plugin install x-skills@x-skills
 ```
 
 ### يدويًا
 
-انسخ المجلد `skills/x-fxembed` إلى مجلد المهارات في أداتك:
+انسخ المجلد `skills/x-skills` إلى مجلد المهارات في أداتك:
 
 | الأداة | داخل المشروع | لكل المشاريع |
 |---|---|---|
@@ -53,7 +53,7 @@ npx skills add EngDawood/x-skills -a codex # لوكيل محدد
 
 ### بلا وكيل
 
-السكربت `skills/x-fxembed/scripts/fx.py` يعمل وحده بـ Python 3 دون أي مكتبات إضافية (الأوامر في القسم التالي).
+السكربت `skills/x-skills/scripts/fx.py` يعمل وحده بـ Python 3 دون أي مكتبات إضافية (الأوامر في القسم التالي).
 
 ## الاستخدام
 
@@ -67,7 +67,7 @@ npx skills add EngDawood/x-skills -a codex # لوكيل محدد
 أو شغّل السكربت المرفق مباشرة:
 
 ```bash
-S=skills/x-fxembed/scripts/fx.py
+S=skills/x-skills/scripts/fx.py
 python3 -I $S status https://x.com/jack/status/20     # تغريدة واحدة
 python3 -I $S thread 20                               # التغريدة مع الثريد
 python3 -I $S conversation 20 --ranking recency       # الثريد مع الردود
@@ -95,7 +95,7 @@ python3 -I $S trends --count 10
 
 مثال: `https://x.com/u/status/1` يصبح `https://d.fixupx.com/u/status/1/photo/2`.
 
-الجدول الكامل في [SKILL.md](skills/x-fxembed/SKILL.md).
+الجدول الكامل في [SKILL.md](skills/x-skills/SKILL.md).
 
 ## خلاصات RSS
 
@@ -116,7 +116,7 @@ https://fxtwitter.com/{handle}/media.xml       # الوسائط فقط
 
 ```
 .claude-plugin/          ملفات الإضافة والسوق
-skills/x-fxembed/
+skills/x-skills/
   SKILL.md               تعليمات المهارة
   references/api.md      مرجع نقاط الواجهة وحقولها
   scripts/fx.py          أداة سطر أوامر للقراءة

@@ -10,7 +10,7 @@ Targets: tweet URL or id, handle (with or without @), or id:<rest_id>; query tex
 import argparse, json, re, sys, time, urllib.parse, urllib.request, urllib.error
 
 BASE = "https://api.fxtwitter.com"
-UA = "x-fxembed-skill/1.0"
+UA = "x-skills/1.0"
 # Endpoints that return 404 with empty results when upstream flakes (seen live).
 FLAKY_EMPTY = ("/statuses", "/media", "/followers", "/following", "/2/search", "/articles")
 

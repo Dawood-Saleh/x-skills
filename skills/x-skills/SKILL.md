@@ -1,5 +1,5 @@
 ---
-name: x-fxembed
+name: x-skills
 description: Read X/Twitter data (posts, threads, replies, profiles, media, followers, search, trends) through the free FxEmbed/FxTwitter JSON API, and build fixed embed links (fxtwitter.com, fixupx.com, direct media, translate, Telegram Instant View) for Discord and Telegram. Use when the user gives an x.com or twitter.com link, asks what a post says, wants a thread unrolled, wants the images or videos from a post, a profile's recent posts, an RSS feed of an account, or a link that embeds properly in Discord or Telegram. Read-only, no login, no API key.
 ---
 
@@ -17,7 +17,7 @@ FxEmbed (github.com/FxEmbed/FxEmbed, docs.fxembed.com) exposes X data as public 
 Run the helper (Python 3 stdlib, handles URL parsing and retries):
 
 ```bash
-S=skills/x-fxembed/scripts/fx.py   # adjust to where this skill is installed
+S=skills/x-skills/scripts/fx.py   # adjust to where this skill is installed
 python3 -I $S status https://x.com/jack/status/20      # one post
 python3 -I $S thread 20                                # post plus its thread
 python3 -I $S conversation 20 --ranking recency        # thread plus replies
