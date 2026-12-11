@@ -1,8 +1,8 @@
-# x-fxembed
+# x-skills
 
 [العربية](README.md)
 
-An AI agent skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
+x-fxembed is an AI agent skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
 
 It is written in the open `SKILL.md` format ([Agent Skills](https://agentskills.io)), so it works with any tool that supports that format, including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Goose. You can also run its script directly with Python, no agent needed.
 
@@ -24,15 +24,15 @@ It is written in the open `SKILL.md` format ([Agent Skills](https://agentskills.
 With the [skills](https://github.com/vercel-labs/skills) CLI, which detects the agents you have installed and puts the skill in the right folder for each (needs Node.js):
 
 ```bash
-npx skills add EngDawood/x-fxembed          # in your project
-npx skills add EngDawood/x-fxembed -g       # for all projects
-npx skills add EngDawood/x-fxembed -a codex # for one agent
+npx skills add EngDawood/x-skills          # in your project
+npx skills add EngDawood/x-skills -g       # for all projects
+npx skills add EngDawood/x-skills -a codex # for one agent
 ```
 
 ### Claude Code plugin
 
 ```
-/plugin marketplace add EngDawood/x-fxembed
+/plugin marketplace add EngDawood/x-skills
 /plugin install dawood-skills@dawood-skills
 ```
 

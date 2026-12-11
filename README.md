@@ -1,8 +1,8 @@
-# x-fxembed
+# x-skills
 
 [English](README.en.md)
 
-مهارة وكيل ذكاء اصطناعي (Agent Skill) تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
+مهارة وكيل ذكاء اصطناعي (Agent Skill) اسمها x-fxembed، تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
 
 المهارة مكتوبة بصيغة `SKILL.md` المفتوحة ([Agent Skills](https://agentskills.io))، فتعمل مع أي أداة تدعم هذه الصيغة، ومنها Claude Code وCodex وCursor وGemini CLI وGitHub Copilot وOpenCode وWindsurf وGoose. ويمكنك أيضًا تشغيل سكربتها مباشرة بـ Python دون أي وكيل.
 
@@ -24,15 +24,15 @@
 بأداة [skills](https://github.com/vercel-labs/skills) التي تكتشف الوكلاء المثبّتين عندك وتضع المهارة في المكان الصحيح لكل واحد (تحتاج Node.js):
 
 ```bash
-npx skills add EngDawood/x-fxembed          # داخل مشروعك
-npx skills add EngDawood/x-fxembed -g       # لكل المشاريع
-npx skills add EngDawood/x-fxembed -a codex # لوكيل محدد
+npx skills add EngDawood/x-skills          # داخل مشروعك
+npx skills add EngDawood/x-skills -g       # لكل المشاريع
+npx skills add EngDawood/x-skills -a codex # لوكيل محدد
 ```
 
 ### إضافة Claude Code
 
 ```
-/plugin marketplace add EngDawood/x-fxembed
+/plugin marketplace add EngDawood/x-skills
 /plugin install dawood-skills@dawood-skills
 ```
 
