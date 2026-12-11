@@ -2,7 +2,9 @@
 
 [English](README.en.md)
 
-مهارة لـ Claude Code تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
+مهارة وكيل ذكاء اصطناعي (Agent Skill) تقرأ محتوى منصة X (تويتر سابقًا) عبر واجهة FxEmbed المجانية، وتجهّز روابط تظهر معاينتها بشكل صحيح في ديسكورد وتيليجرام. تعمل للقراءة فقط، ولا تحتاج تسجيل دخول ولا مفتاح API.
+
+المهارة مكتوبة بصيغة `SKILL.md` المفتوحة ([Agent Skills](https://agentskills.io))، فتعمل مع أي أداة تدعم هذه الصيغة، ومنها Claude Code وCodex وCursor وGemini CLI وGitHub Copilot وOpenCode وWindsurf وGoose. ويمكنك أيضًا تشغيل سكربتها مباشرة بـ Python دون أي وكيل.
 
 ## ماذا تقدّم
 
@@ -17,25 +19,52 @@
 
 ## التثبيت
 
-داخل Claude Code:
+### لأي وكيل (الطريقة الأسهل)
+
+بأداة [skills](https://github.com/vercel-labs/skills) التي تكتشف الوكلاء المثبّتين عندك وتضع المهارة في المكان الصحيح لكل واحد (تحتاج Node.js):
+
+```bash
+npx skills add EngDawood/x-fxembed          # داخل مشروعك
+npx skills add EngDawood/x-fxembed -g       # لكل المشاريع
+npx skills add EngDawood/x-fxembed -a codex # لوكيل محدد
+```
+
+### إضافة Claude Code
 
 ```
 /plugin marketplace add EngDawood/x-fxembed
 /plugin install dawood-skills@dawood-skills
 ```
 
-أو انسخ المجلد `skills/x-fxembed` إلى مجلد المهارات لديك (`~/.claude/skills/`).
+### يدويًا
+
+انسخ المجلد `skills/x-fxembed` إلى مجلد المهارات في أداتك:
+
+| الأداة | داخل المشروع | لكل المشاريع |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` | `~/.cursor/skills/` |
+| Gemini CLI | `.agents/skills/` | `~/.gemini/skills/` |
+| GitHub Copilot | `.agents/skills/` | `~/.copilot/skills/` |
+| OpenCode | `.agents/skills/` | `~/.config/opencode/skills/` |
+| Windsurf | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| Goose | `.goose/skills/` | `~/.config/goose/skills/` |
+
+### بلا وكيل
+
+السكربت `skills/x-fxembed/scripts/fx.py` يعمل وحده بـ Python 3 دون أي مكتبات إضافية (الأوامر في القسم التالي).
 
 ## الاستخدام
 
-بعد التثبيت يكفي أن ترسل لـ Claude رابطًا من x.com أو twitter.com وتطلب ما تريد، مثل:
+بعد التثبيت يكفي أن ترسل لوكيلك رابطًا من x.com أو twitter.com وتطلب ما تريد، مثل:
 
 - "ماذا تقول هذه التغريدة؟"
 - "افرد لي هذا الثريد كاملًا"
 - "أعطني روابط الفيديو في هذا المنشور"
 - "حوّل الرابط ليظهر بشكل صحيح في ديسكورد"
 
-ويمكن أيضًا تشغيل السكربت المرفق مباشرة (Python 3، دون أي مكتبات إضافية):
+أو شغّل السكربت المرفق مباشرة:
 
 ```bash
 S=skills/x-fxembed/scripts/fx.py

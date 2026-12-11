@@ -2,7 +2,9 @@
 
 [العربية](README.md)
 
-A Claude Code skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
+An AI agent skill that reads X (formerly Twitter) through the free FxEmbed API and builds links that preview properly in Discord and Telegram. Read-only, no login, no API key.
+
+It is written in the open `SKILL.md` format ([Agent Skills](https://agentskills.io)), so it works with any tool that supports that format, including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Goose. You can also run its script directly with Python, no agent needed.
 
 ## What it does
 
@@ -17,25 +19,52 @@ A Claude Code skill that reads X (formerly Twitter) through the free FxEmbed API
 
 ## Install
 
-In Claude Code:
+### Any agent (easiest)
+
+With the [skills](https://github.com/vercel-labs/skills) CLI, which detects the agents you have installed and puts the skill in the right folder for each (needs Node.js):
+
+```bash
+npx skills add EngDawood/x-fxembed          # in your project
+npx skills add EngDawood/x-fxembed -g       # for all projects
+npx skills add EngDawood/x-fxembed -a codex # for one agent
+```
+
+### Claude Code plugin
 
 ```
 /plugin marketplace add EngDawood/x-fxembed
 /plugin install dawood-skills@dawood-skills
 ```
 
-Or copy `skills/x-fxembed` into your skills folder (`~/.claude/skills/`).
+### Manually
+
+Copy `skills/x-fxembed` into your tool's skills folder:
+
+| Tool | Project | Global |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` | `~/.cursor/skills/` |
+| Gemini CLI | `.agents/skills/` | `~/.gemini/skills/` |
+| GitHub Copilot | `.agents/skills/` | `~/.copilot/skills/` |
+| OpenCode | `.agents/skills/` | `~/.config/opencode/skills/` |
+| Windsurf | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| Goose | `.goose/skills/` | `~/.config/goose/skills/` |
+
+### No agent
+
+`skills/x-fxembed/scripts/fx.py` runs on its own with Python 3 and the standard library only (commands below).
 
 ## Usage
 
-Once installed, send Claude an x.com or twitter.com link and ask, for example:
+Once installed, send your agent an x.com or twitter.com link and ask, for example:
 
 - "What does this post say?"
 - "Unroll this thread"
 - "Give me the video links from this post"
 - "Make this link embed properly in Discord"
 
-You can also run the bundled script directly (Python 3, standard library only):
+Or run the bundled script directly:
 
 ```bash
 S=skills/x-fxembed/scripts/fx.py
